@@ -1,0 +1,384 @@
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Accessibilité: cacher mais lisible pour lecteurs d'écran */
+.visually-hidden {
+    position: absolute !important;
+    height: 1px;
+    width: 1px;
+    overflow: hidden;
+    clip: rect(1px, 1px, 1px, 1px);
+    white-space: nowrap;
+    
+}
+
+/* Layout */
+.app-header {
+    background: linear-gradient(90deg, #0b3b6f, #05366a);
+    color: #fff;
+    padding: 10px;
+    text-align: center;
+}
+
+/* Footer Styling */
+.app-footer {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    background: linear-gradient(90deg, #0b3b6f, #05366a);    
+    backdrop-filter: blur(6px);
+    text-align: center;
+    padding: 10px 0;
+    font-size: 14px;
+    color: #ffff;
+    letter-spacing: 0.5px;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* Small text inside footer */
+.app-footer small {
+    font-weight: 300;
+    opacity: 0.9;
+}
+
+.subtitle {
+    margin: 6px 0 0;
+    opacity: .9;
+    font-size: .95rem;
+}
+
+.container {
+    position: relative;
+    z-index: 15;
+    max-width: 900px;
+    margin: 20px auto;
+    padding: 16px;
+}
+
+/* Add section */
+.add-section {
+    margin-bottom: 18px;
+}
+
+.task-form {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.task-form input[type="text"] {
+    flex: 1;
+    padding: 10px 12px;
+    font-size: 1rem;
+    border: 1px solid #cfcfcf;
+    border-radius: 8px;
+}
+
+.task-form input:focus {
+    outline: none;
+    border-color: #0b6bd6;
+    box-shadow: 0 0 0 4px rgba(11, 107, 214, 0.08);
+}
+
+.btn {
+    background: #0b6bd6;
+    color: #fff;
+    border: none;
+    padding: 10px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.btn:hover {
+    background: #095bb0;
+    transform: translateY(-1px);
+}
+
+.btn.small {
+    padding: 8px 10px;
+    font-size: .9rem;
+    border-radius: 6px;
+}
+
+.btn.danger {
+    background: #d64545;
+}
+
+.btn.danger:hover {
+    background: #b43535;
+}
+
+/* Error */
+.error {
+    color: #d64545;
+    margin-top: 8px;
+    font-size: .95rem;
+}
+
+/* Controls */
+.controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+}
+
+.filters {
+    display: flex;
+    gap: 8px;
+}
+
+.filter-btn {
+    background: transparent;
+    border: 1px solid #ddd;
+    padding: 8px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+    background: #f0f6ff;
+    border-color: #cfe2ff;
+}
+
+/* Task list */
+.task-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.task-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px;
+    border-radius: 10px;
+    background: #fff;
+    border: 1px solid #eee;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+}
+
+.task-item .meta {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+    min-width: 0;
+}
+
+.task-item label {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    cursor: pointer;
+    width: 100%;
+}
+
+.task-item .text {
+    word-break: break-word;
+    font-size: 1rem;
+}
+
+.task-item .date {
+    font-size: .85rem;
+    color: #666;
+}
+
+/* When completed */
+.task-item.completed {
+    opacity: .7;
+    text-decoration: line-through;
+}
+
+.task-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .task-form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .filters {
+        justify-content: flex-start;
+    }
+}
+
+
+/* ==== Background Animated Bubbles ==== */
+
+.bg-animated {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    background: linear-gradient(135deg, #e0edff, #ffffff);
+    overflow: hidden;
+    z-index: -1;
+}
+
+.bg-animated span {
+    position: absolute;
+    display: block;
+    width: 150px;
+    height: 150px;
+    background: rgba(52, 152, 219, 0.25);
+    border-radius: 50%;
+    animation: float 15s infinite ease-in-out;
+    filter: blur(2px);
+}
+
+/* Chaque bulle avec positions & delays différentes */
+.bg-animated span:nth-child(1) {
+    left: 5%;
+    top: 50%;
+    animation-duration: 18s;
+    animation-delay: 0s;
+}
+
+.bg-animated span:nth-child(2) {
+    left: 80%;
+    top: 70%;
+    animation-duration: 12s;
+    animation-delay: 2s;
+}
+
+.bg-animated span:nth-child(3) {
+    left: 50%;
+    top: 10%;
+    animation-duration: 20s;
+    animation-delay: 4s;
+}
+
+.bg-animated span:nth-child(4) {
+    left: 20%;
+    top: 20%;
+    animation-duration: 14s;
+    animation-delay: 1s;
+}
+
+.bg-animated span:nth-child(5) {
+    left: 70%;
+    top: 30%;
+    animation-duration: 16s;
+    animation-delay: 3s;
+}
+
+/* Animation keyframes */
+@keyframes float {
+    0% {
+        transform: translateY(0px) scale(1);
+        opacity: 0.7;
+    }
+
+    50% {
+        transform: translateY(-80px) scale(1.2);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(0px) scale(1);
+        opacity: 0.7;
+    }
+}
+
+/* Bubbles around footer */
+.footer-bubbles {
+    position: absolute;
+    top: -50px;
+    left: 0;
+    width: 100%;
+    height: 100px;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.footer-bubbles span {
+    position: absolute;
+    bottom: -20px;
+    width: 15px;
+    height: 15px;
+    background: rgba(255, 255, 255, 0.4);
+    border-radius: 50%;
+    animation: bubbleRise 6s infinite ease-in-out;
+    filter: blur(2px);
+}
+
+/* Position + Delay for variety */
+.footer-bubbles span:nth-child(1) {
+    left: 10%;
+    animation-delay: 0s;
+    animation-duration: 5s;
+}
+
+.footer-bubbles span:nth-child(2) {
+    left: 30%;
+    animation-delay: 1s;
+    width: 10px;
+    height: 10px;
+}
+
+.footer-bubbles span:nth-child(3) {
+    left: 50%;
+    animation-delay: 2s;
+    width: 20px;
+    height: 20px;
+}
+
+.footer-bubbles span:nth-child(4) {
+    left: 70%;
+    animation-delay: 1.5s;
+}
+
+.footer-bubbles span:nth-child(5) {
+    left: 90%;
+    animation-delay: 0.5s;
+    width: 12px;
+    height: 12px;
+}
+
+/* Animation keyframes */
+@keyframes bubbleRise {
+    0% {
+        transform: translateY(0) scale(1);
+        opacity: 0.7;
+    }
+
+    50% {
+        transform: translateY(-40px) scale(1.3);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(0) scale(1);
+        opacity: 0.5;
+    }
+}

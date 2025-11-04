@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Planify</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Méta simple pour cache -->
+    <meta name="description" content="Mini-projet To-Do List en JavaScript vanilla avec persistence localStorage">
+</head>
+<link rel="icon" href="./assets/Planify.png" type="image/png">
+
+
+<body>
+
+    <header class="app-header">
+        <h1>Gestionnaire de tâches</h1>
+    </header>
+
+    <main class="container" id="app">
+        <!-- Formulaire d'ajout -->
+        <section aria-labelledby="add-task-title" class="add-section">
+            <h2 id="add-task-title">Ajouter une tâche</h2>
+
+            <form id="task-form" class="task-form" novalidate>
+                <label for="task-input" class="visually-hidden">Nouvelle tâche</label>
+                <input id="task-input" type="text" name="task" placeholder="Ex : Acheter du pain" autocomplete="off"
+                    aria-label="Nouvelle tâche" required>
+                <button type="submit" id="add-button" class="btn">Ajouter</button>
+            </form>
+
+            <p id="error-msg" class="error" aria-live="polite" hidden>Veuillez saisir une tâche.</p>
+        </section>
+
+        <!-- Contrôles : filtres + compteur -->
+        <section class="controls" aria-label="Contrôles des tâches">
+            <div class="filters" role="tablist" aria-label="Filtres des tâches">
+                <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">Toutes</button>
+                <button class="filter-btn" data-filter="active" role="tab" aria-selected="false">Actives</button>
+                <button class="filter-btn" data-filter="completed" role="tab" aria-selected="false">Terminées</button>
+            </div>
+
+            <div class="counter" aria-live="polite">
+                <span id="tasks-left">0</span> tâche(s) restante(s)
+            </div>
+        </section>
+
+        <!-- Liste des tâches -->
+        <section aria-labelledby="list-title" class="list-section">
+            <h2 id="list-title" class="visually-hidden">Liste des tâches</h2>
+            <ul id="task-list" class="task-list" aria-live="polite"></ul>
+
+            <div class="list-actions">
+                <button id="clear-completed" class="btn small">Supprimer terminées</button>
+                <button id="clear-all" class="btn small danger">Tout supprimer</button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        <small>© 2025 — Mini-projet To-Do List — by Marwa Ayachi</small>
+        <div class="footer-bubbles">
+            <span></span><span></span><span></span><span></span><span></span>
+        </div>
+    </footer>
+
+    <!-- Script JS -->
+    <script src="script.js"></script>
+</body>
+
+<div class="bg-animated">
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+</div>
+
+</html>
